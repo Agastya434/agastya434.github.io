@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PantryAI - Smart Pantry & Diet Planner</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-particles" id="bgParticles"></div>
+  
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon">🥗</div><span class="logo-text">PantryAI</span></div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+      <a href="#" class="nav-item" data-page="pantry"><span class="nav-icon">🛒</span><span class="nav-label">My Pantry</span></a>
+      <a href="#" class="nav-item" data-page="recipes"><span class="nav-icon">👨‍🍳</span><span class="nav-label">Recipes</span></a>
+      <a href="#" class="nav-item" data-page="dietplan"><span class="nav-icon">📋</span><span class="nav-label">Diet Plan</span></a>
+      <a href="#" class="nav-item" data-page="healthlog"><span class="nav-icon">📈</span><span class="nav-label">Health Log</span></a>
+      <a href="#" class="nav-item" data-page="workout"><span class="nav-icon">💪</span><span class="nav-label">Workouts</span></a>
+      <a href="#" class="nav-item" data-page="profile"><span class="nav-icon">👤</span><span class="nav-label">Profile</span></a>
+    </nav>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger">☰</button>
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-right">
+        <button id="themeToggle">🌓</button>
+      </div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="page-header"><h1>Dashboard</h1></div>
+      <div id="waterTracker" class="water-widget"></div>
+      <div id="motivQuote" class="quote-card"></div>
+      <div id="achievementsRow" class="achievements-row"></div>
+      <canvas id="dashWeightChart"></canvas>
+    </section>
+
+    <section class="page" id="page-pantry">
+      <h1>My Pantry</h1>
+      <div class="quick-add-panel"></div>
+      <div id="pantryGrid"></div>
+    </section>
+
+    <section class="page" id="page-recipes">
+      <h1>Recipes</h1>
+      <div id="recipesGrid"></div>
+    </section>
+
+    <section class="page" id="page-dietplan">
+      <h1>Diet Plan</h1>
+    </section>
+
+    <section class="page" id="page-healthlog">
+      <h1>Health Log</h1>
+      <canvas id="mainChart"></canvas>
+    </section>
+
+    <section class="page" id="page-workout">
+      <h1>Workouts</h1>
+      <div class="workout-filters">
+        <button class="w-cat-btn" data-cat="all">All</button>
+        <button class="w-cat-btn" data-cat="cardio">Cardio</button>
+        <button class="w-cat-btn" data-cat="strength">Strength</button>
+        <button class="w-cat-btn" data-cat="hiit">HIIT</button>
+        <button class="w-cat-btn" data-cat="yoga">Yoga</button>
+        <button class="w-cat-btn" data-cat="stretching">Stretching</button>
+        <button class="w-cat-btn" data-cat="sports">Sports</button>
+      </div>
+      <div class="w-diff-filters">
+        <button class="w-diff-btn" data-diff="all">All</button>
+        <button class="w-diff-btn" data-diff="beginner">Beginner</button>
+        <button class="w-diff-btn" data-diff="intermediate">Intermediate</button>
+        <button class="w-diff-btn" data-diff="advanced">Advanced</button>
+      </div>
+      <div id="exerciseGrid"></div>
+      <div class="today-workout">
+        <h2>Today's Workout</h2>
+        <div id="workoutBuilder"></div>
+      </div>
+      <div class="workout-stats">
+        <div id="workoutStatsBar"></div>
+        <div id="workoutHistory"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-profile">
+      <h1>Profile</h1>
+      <div class="food-prefs" id="foodPrefs">
+        <h2>Food Preferences</h2>
+        <div id="foodPrefsList"></div>
+      </div>
+    </section>
+  </main>
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="app.js"></script>
+</body>
+</html>
